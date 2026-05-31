@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Free Throw Fairway</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel">
+        <div class="hud">
+          <div class="hud-card">
+            <span class="hud-label">Hole</span>
+            <strong id="hole-label">1 / 4</strong>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">Par</span>
+            <strong id="par-label">3</strong>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">Strokes</span>
+            <strong id="strokes-label">0</strong>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">Score</span>
+            <strong id="score-label">Even</strong>
+          </div>
+          <button id="music-toggle" class="hud-card hud-button" type="button">
+            <span class="hud-label">Audio</span>
+            <strong id="music-toggle-label">Music On</strong>
+          </button>
+          <button id="pause-button" class="hud-card hud-button" type="button">
+            <span class="hud-label">Menu</span>
+            <strong>Pause</strong>
+          </button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" width="1280" height="720" aria-label="Free Throw Fairway game board"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-card">
+              <p class="overlay-kicker" id="overlay-kicker">Tip Off</p>
+              <h2 id="overlay-title">Pull back on the ball to shoot.</h2>
+              <p id="overlay-copy">
+                Aim with mouse or touch. Bounce off walls, use the backboard, and try to finish each hole
+                under par.
+              </p>
+              <section id="menu-panel" class="menu-panel">
+                <div class="menu-highlight">
+                  <span class="menu-label">Mode</span>
+                  <strong>Solo Fairway Run</strong>
+                  <p>Play through a side-view course with new surprises as you go, and chase the lowest score possible.</p>
+                </div>
+                <div class="menu-summary">
+                  <div class="menu-stat">
+                    <span class="menu-label">Player</span>
+                    <strong id="menu-player-name">Rookie Ray</strong>
+                  </div>
+                  <div class="menu-stat">
+                    <span class="menu-label">Course</span>
+                    <strong>Mystery Run</strong>
+                  </div>
+                  <div class="menu-stat">
+                    <span class="menu-label">Style</span>
+                    <strong>Arcade</strong>
+                  </div>
+                </div>
+              </section>
+              <section id="customization-panel" class="customization-panel" hidden>
+                <div class="custom-grid">
+                  <label class="custom-field">
+                    <span>Player Name</span>
+                    <input id="player-name" type="text" maxlength="18" value="Rookie Ray" />
+                  </label>
+                  <label class="custom-field">
+                    <span>Skin Tone</span>
+                    <select id="player-skin">
+                      <option value="#f0b78a">Warm Light</option>
+                      <option value="#dca074">Golden Tan</option>
+                      <option value="#b87449">Brown</option>
+                      <option value="#7a4c31">Deep Brown</option>
+                    </select>
+                  </label>
+                  <label class="custom-field">
+                    <span>Jersey</span>
+                    <select id="player-jersey">
+                      <option value="#1d3557">Midnight Blue</option>
+                      <option value="#7c2437">Crimson</option>
+                      <option value="#214f39">Court Green</option>
+                      <option value="#5f2f86">Royal Violet</option>
+                    </select>
+                  </label>
+                  <label class="custom-field">
+                    <span>Trim</span>
+                    <select id="player-accent">
+                      <option value="#f4d35e">Gold</option>
+                      <option value="#7fe7dc">Teal</option>
+                      <option value="#ff9070">Sunset</option>
+                      <option value="#ffffff">White</option>
+                    </select>
+                  </label>
+                  <label class="custom-field">
+                    <span>Hair</span>
+                    <select id="player-hair">
+                      <option value="buzz">Buzz Cut</option>
+                      <option value="fade">Fade</option>
+                      <option value="curls">Curls</option>
+                      <option value="headband">Headband</option>
+                    </select>
+                  </label>
+                  <label class="custom-field">
+                    <span>Jersey Number</span>
+                    <input id="player-number" type="number" min="0" max="99" value="7" />
+                  </label>
+                  <label class="custom-field">
+                    <span>Ball Style</span>
+                    <select id="ball-style">
+                      <option value="classic">Classic Basketball</option>
+                      <option value="golf">Golf Ball</option>
+                      <option value="football">Football</option>
+                      <option value="soccer">Soccer Ball</option>
+                      <option value="tennis">Tennis Ball</option>
+                      <option value="neon">Neon Streetball</option>
+                      <option value="mint">Mint Orbit</option>
+                      <option value="eight">8 Ball</option>
+                    </select>
+                  </label>
+                </div>
+              </section>
+              <section id="settings-panel" class="settings-panel" hidden>
+                <div class="menu-highlight">
+                  <span class="menu-label">Settings</span>
+                  <strong>Current Controls</strong>
+                  <p>Drag on the ball to aim and set power, then release to shoot. Basketball, Neon Streetball, 8 Ball, and Mint Orbit shots jump automatically. Space or Up Arrow still jumps with the other ball types. Press Pause to freeze the game and open this menu.</p>
+                </div>
+                <div class="menu-summary">
+                  <div class="menu-stat">
+                    <span class="menu-label">Drag</span>
+                    <strong>Aim + Shoot</strong>
+                  </div>
+                  <div class="menu-stat">
+                    <span class="menu-label">Space / Up</span>
+                    <strong>Other Balls</strong>
+                  </div>
+                  <div class="menu-stat">
+                    <span class="menu-label">Pause</span>
+                    <strong>Menu + Settings</strong>
+                  </div>
+                  <div class="menu-stat">
+                    <span class="menu-label">Music</span>
+                    <strong>HUD Toggle</strong>
+                  </div>
+                </div>
+                <div class="custom-grid settings-grid">
+                  <label class="custom-field">
+                    <span>Music Style</span>
+                    <select id="music-style">
+                      <option value="arcade">Arcade Bounce</option>
+                      <option value="blockdrop">Block Drop</option>
+                      <option value="chill">Chill Drift</option>
+                      <option value="retro">Retro Pulse</option>
+                      <option value="hype">Hype Night</option>
+                    </select>
+                  </label>
+                  <label class="custom-field">
+                    <span>Music Volume</span>
+                    <input id="music-volume" type="range" min="0" max="100" step="1" value="100" />
+                  </label>
+                </div>
+              </section>
+              <section id="draft-panel" class="draft-panel" hidden></section>
+              <div class="overlay-actions">
+                <button id="overlay-button" class="primary-btn" type="button">Start Round</button>
+                <button id="customize-button" class="secondary-btn" type="button">Customize Player</button>
+                <button id="settings-button" class="secondary-btn" type="button">Settings</button>
+                <button id="menu-button" class="secondary-btn" type="button" hidden>Main Menu</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-bar">
+          <div>
+            <p class="control-title">Controls</p>
+            <p class="control-copy">Drag from the ball to set angle and power. Release to shoot.</p>
+          </div>
+          <div>
+            <p class="control-title">Goal</p>
+            <p class="control-copy">Find the target on each hole and finish the course in as few strokes as possible.</p>
+          </div>
+          <div>
+            <p class="control-title">Round</p>
+            <div class="inline-actions">
+              <button id="reset-hole" class="secondary-btn" type="button">Reset Hole</button>
+              <button id="next-hole" class="primary-btn" type="button">Next Hole</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
